@@ -93,9 +93,12 @@ class PricesModule:
         coins_param = ",".join(coins)
         params = None
         if options:
+            look_forward = options.get("lookForward")
             params = {
                 "timestamp": options.get("timestamp"),
-                "lookForward": options.get("lookForward"),
+                "lookForward": (
+                    str(look_forward).lower() if isinstance(look_forward, bool) else look_forward
+                ),
                 "period": options.get("period"),
             }
         return self._client.get(
